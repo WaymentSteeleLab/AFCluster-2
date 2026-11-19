@@ -1,14 +1,15 @@
 Universe   = container
 container_image = oras://ghcr.io/hwaymentsteele/afcluster2:0.1
 Executable = run_afneighborcluster_chtc.sh
-Arguments = $(NAME) $(SEQ)
+Arguments = $(NAME) $(SEQ) $(CLUSTER_SIZE)
 USERNAME = $ENV(USER)
+CHAR1 = $SUBSTR(USERNAME,0,1)
 
-transfer_input_files = /home/$(USERNAME)/AFCluster-2, osdf:///chtc/staging/$(USERNAME)/af2_weights
+transfer_input_files = /home/$(USERNAME)/AFCluster-2, osdf:///chtc/staging/$(CHAR1)/$(USERNAME)/af2_weights.tar?pack=auto
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
-transfer_output_files = results_a3m, results_pdb, $(NAME).a3m
+transfer_output_files = $(NAME)/$(CLUSTER_SIZE)_neighbors/a3m, $(NAME)/$(CLUSTER_SIZE)_neighbors/pdb
 
 +WantGPULab = true
 +want_campus_pools = true
@@ -19,7 +20,7 @@ retry_request_memory = 40GB
 request_disk = 30GB
 request_gpus = 1
 gpus_minimum_memory = 10000
-+GPUJobLength = "short"
++GPUJobLength = "medium"
 
 batch_name = afneighborcluster
 stream_output = true
@@ -27,4 +28,4 @@ output = condor_log/$(batch_name)_$(Cluster)_$(Process).out
 error = condor_log/$(batch_name)_$(Cluster)_$(Process).err
 log = condor_log/$(batch_name)_$(Cluster)_$(Process).log
 
-Queue NAME,SEQ from input_seqs.csv
+Queue NAME,SEQ,CLUSTER_SIZE from input_seqs.csv

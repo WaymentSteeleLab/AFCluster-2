@@ -19,7 +19,7 @@ def write_fasta(names, seqs, outfile):
 def clean_seqs(seqs):
     return [''.join([x for x in s if x.isupper() or x == '-']) for s in seqs]
 
-def downsample_msa(input_file, seq_id=0.95):
+def downsample_msa(input_file, seq_id):
     '''Downsample sequences in MSA using mmseqs easy-cluster'''
     print("PATH in Python:", os.environ.get('PATH'))
 
@@ -44,19 +44,14 @@ def parse_sequence(seq: str) -> List[Tuple[str, str]]:
     - aligned_char: uppercase letter or '-' (gap)
     - insertions_after: string (possibly empty) of lowercase letters that follow this aligned char
 
-    This version tolerates initial leading lowercase insertions by assigning them to
-    a synthetic leading aligned gap '-' (so columns line up).
+    This version tolerates initial leading lowercase insertions by removing them, to preserve total length.
     """
     result = []
     i = 0
-    # if sequence starts with lowercase insertions, attach them to a leading '-'
+    # if sequence starts with lowercase insertions, toss them
     if i < len(seq) and seq[i].islower():
-        # consume them and store as insertions after a leading gap
-        ins = []
         while i < len(seq) and seq[i].islower():
-            ins.append(seq[i])
             i += 1
-        result.append(('-', ''.join(ins)))
 
     while i < len(seq):
         ch = seq[i]

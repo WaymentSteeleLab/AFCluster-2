@@ -24,16 +24,16 @@ cd AFCluster-2
 
 NAME=$1
 SEQ=$2
+CLUSTER_SIZE=$3
+OUT_NAME=${NAME}/${CLUSTER_SIZE}_neighbors
 
 echo ">" $NAME > ${NAME}.fasta
 echo ${SEQ} >> ${NAME}.fasta
 
-python afcluster.py --msa ${NAME}.a3m --config configs/afneighborcluster.yml
+python afcluster.py --msa input/${NAME}.a3m --num_neighbors ${CLUSTER_SIZE} --config configs/afneighborcluster.yml
 
 
-mkdir ../results_a3m
-cp -r output/${NAME}/clusters/* ../results_a3m/
-
-mkdir ../results_pdb
-cp -r output/${NAME}/preds/* ../results_pdb/
+mkdir -p ../"${OUT_NAME}"/a3m ../"${OUT_NAME}"/pdb
+cp -r output/"${NAME}"/clusters/* ../"${OUT_NAME}"/a3m
+cp -r output/"${NAME}"/preds/* ../"${OUT_NAME}"/pdb
 
