@@ -56,7 +56,7 @@ def run_neighborcluster(args, subfolder, input, query:"tuple | None"=None):
 
         filt_msa_file = f"{subfolder}/filt_gaps.a3m"
         write_fasta([IDs[i] for i in gap_filt_inds], [seqs[i] for i in gap_filt_inds], outfile=filt_msa_file)
-        IDs, seqs = downsample_msa(filt_msa_file, args.seq_id_cutoff)
+        IDs, seqs = downsample_msa(filt_msa_file)
         print(f'downsampled to {len(IDs)} variants')
 
     counter=0

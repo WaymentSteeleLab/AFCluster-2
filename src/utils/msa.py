@@ -19,7 +19,7 @@ def write_fasta(names, seqs, outfile):
 def clean_seqs(seqs):
     return [''.join([x for x in s if x.isupper() or x == '-']) for s in seqs]
 
-def downsample_msa(input_file, seq_id):
+def downsample_msa(input_file, seq_id=0.95):
     '''Downsample sequences in MSA using mmseqs easy-cluster'''
     print("PATH in Python:", os.environ.get('PATH'))
 

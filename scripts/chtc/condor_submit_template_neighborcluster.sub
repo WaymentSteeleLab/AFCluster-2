@@ -5,7 +5,7 @@ Arguments = $(NAME) $(SEQ) $(CLUSTER_SIZE)
 USERNAME = $ENV(USER)
 CHAR1 = $SUBSTR(USERNAME,0,1)
 
-transfer_input_files = /home/$(USERNAME)/AFCluster-2, osdf:///chtc/staging/$(CHAR1)/$(USERNAME)/af2_weights.tar?pack=auto
+transfer_input_files = /home/$(USERNAME)/AFCluster-2, osdf:///chtc/staging/$(CHAR1)/$(USERNAME)/af2_weights.tar
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
@@ -17,10 +17,10 @@ transfer_output_files = $(NAME)/$(CLUSTER_SIZE)_neighbors/a3m, $(NAME)/$(CLUSTER
 request_cpus = 1
 request_memory = 20GB
 retry_request_memory = 40GB
-request_disk = 30GB
-request_gpus = 1
+request_disk = 50GB
 gpus_minimum_memory = 10000
-+GPUJobLength = "medium"
+require_gpus = (Capability >= 8.0) && (Capability <= 9.0)
++GPUJobLength = "long"
 
 batch_name = afneighborcluster
 stream_output = true

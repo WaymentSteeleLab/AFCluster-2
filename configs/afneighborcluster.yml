@@ -1,5 +1,5 @@
 keyword: "neighborcluster"           
-seq_id_cutoff: 0.90
+gap_cutoff: 0.20
 random_seed: 42
 outdir: "output" # output directory
 tmpdir: "out" # temporary directory for msas
