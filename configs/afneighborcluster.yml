@@ -1,11 +1,12 @@
 keyword: "neighborcluster"           
-gap_cutoff: 0.1
+gap_cutoff: 0.20
 random_seed: 42
 outdir: "output" # output directory
 tmpdir: "out" # temporary directory for msas
 n_recycles: 3
 cluster_method: "neighbor"
-downsample: False
+downsample: True
+one_query_mode: True
 
 num_seeds: 3
 amber_relax: False
